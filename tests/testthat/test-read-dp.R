@@ -137,7 +137,8 @@ test_that("can read DP file with EPP indicators", {
   expect_length(dp$data$pwid_prop_hivpop$data, dp$data$final_year$data - dp$data$first_year$data + 1)
   expect_true(!any(is.na(dp$data$pwid_prop_hivpop$data)))
   expect_true(!any(is.null(dp$data$pwid_prop_hivpop$data)))
-  expect_equal(dp$data$pwid_sex_ratio$data, 0)
+  expect_length(dp$data$pwid_sex_ratio$data, dp$data$final_year$data - dp$data$first_year$data + 1)
+  expect_true(all(dp$data$pwid_sex_ratio$data == 0.04167))
 
   # If tag not present, returns NULL
   pjnz <- system_file("pjnz", "Botswana2018.PJNZ")
@@ -146,7 +147,8 @@ test_that("can read DP file with EPP indicators", {
   expect_null(dp$data$pwid_hivpos_nonaids_mortality)
   expect_true(!any(is.na(dp$data$pwid_prop_hivpop$data)))
   expect_true(!any(is.null(dp$data$pwid_prop_hivpop$data)))
-  expect_equal(dp$data$pwid_sex_ratio$data, 0)
+  expect_length(dp$data$pwid_sex_ratio$data, dp$data$final_year$data - dp$data$first_year$data + 1)
+  expect_true(all(dp$data$pwid_sex_ratio$data == -1))
 
   # If no epp sub-pops
   pjnz <- system_file("pjnz", "bwa_aim-adult-art-no-special-elig_v6.13_2022-04-18.PJNZ")
@@ -154,7 +156,8 @@ test_that("can read DP file with EPP indicators", {
 
   expect_equal(dp$data$pwid_hivpos_nonaids_mortality$data, NA_real_, ignore_attr = TRUE)
   expect_true(all(dp$data$pwid_prop_hivpop$data == 0))
-  expect_equal(dp$data$pwid_sex_ratio$data, 0)
+  expect_length(dp$data$pwid_sex_ratio$data, dp$data$final_year$data - dp$data$first_year$data + 1)
+  expect_true(all(dp$data$pwid_sex_ratio$data == 0))
 })
 
 test_that("can read PrEP parameters and PrEP for pregnant women", {

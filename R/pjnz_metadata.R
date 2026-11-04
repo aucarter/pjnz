@@ -1160,7 +1160,16 @@ get_pars_metadata <- function(dim_vars) {
       allow_null = TRUE,
       read = list(
         list(
-          tag = "SexRatioFromEPP MV"
+          # PWID female:male ratio by year. <SexRatioFromEPP MV> is a switch (1 in
+          # every 2026 AEM file), not the ratio. Spectrum uses the first epidemic's
+          # row, as for PropIDU_WB: 0 in the 2026 AEM files (MYS, VNM: Spectrum puts
+          # every PWID non-AIDS death on men), 0.111 GEO, 0.176 TJK, -1 when unused.
+          # Rows are <Value> then Epidemic 1 to Epidemic 500.
+          tag = "EPPSexRatio MV",
+          dims = list("years"),
+          skip = list(
+            rows = c(1, 3:501)
+          )
         )
       )
     ),
