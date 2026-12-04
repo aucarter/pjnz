@@ -26,3 +26,14 @@ test_that("metadata is well formed", {
 
   expect_true(all(all_dims %in% c(names(fixed_dims), "years", "epp_subpops")))
 })
+
+test_that("old PMTCT editor rows follow the current row order", {
+  dims <- get_static_dim_vars()
+  old <- dims$pmtct_editor_order_old
+  new <- dims$pmtct_editor_order
+  ## ARVRegimen MV and MV2 store each option's Number and Percent rows in the same order as MV3; only the
+  ## breastfeeding dropout rows differ (one ART rate in place of 0-12 and 12+ months)
+  expect_equal(old[1:22], new[1:22])
+  expect_equal(old[23:25], paste0("Monthly dropout breastfeeding: ", c("Option A", "Option B", "ART")))
+  expect_false(anyDuplicated(old) > 0)
+})

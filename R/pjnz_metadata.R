@@ -115,12 +115,14 @@ get_static_dim_vars <- function() {
       )
     ),
     ##TODO: Flag with Jeff, assume the same for duration of breastfeeding? modify in the input script?
+    ## Same row order as pmtct_editor_order (each option's Number then Percent row); only the dropout rows differ:
+    ## one ART dropout rate in place of the 0-12 and 12+ month pair.
     pmtct_editor_order_old = c(
       "No prophylaxis- Percent",
-      paste0(pmtct_options, rep(c("- Number", "- Percent"), 7)),
+      paste0(rep(pmtct_options, each = 2), rep(c("- Number", "- Percent"), 7)),
       "Total prophlyaxis- Number",
       "Postnatal: No prophylaxis- Percent",
-      paste0(c("Option A", "Option B"), rep(c("- Number", "- Percent"), 2)),
+      paste0(rep("Postnatal ", 2), rep(c("Option A", "Option B"), each = 2), rep(c("- Number", "- Percent"), 2)),
       "Total postnatal prophlyaxis- Number",
       paste0(
         "Monthly dropout breastfeeding: ",
